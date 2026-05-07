@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Feed Customiser</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div>
+          <h1>YouTube Feed Customiser</h1>
+          <p id="page-status">Checking current tab...</p>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Saved subscription status">
+        <div>
+          <span class="label">Saved channels</span>
+          <strong id="channel-count">0</strong>
+        </div>
+        <div>
+          <span class="label">Last sync</span>
+          <strong id="last-sync">Never</strong>
+        </div>
+      </section>
+
+      <label class="toggle">
+        <input id="filter-toggle" type="checkbox" checked>
+        <span>
+          <strong>Filter home feed</strong>
+          <small>Show subscribed videos only and hide Shorts.</small>
+        </span>
+      </label>
+
+      <div class="actions">
+        <button id="sync-button" type="button">Sync subscriptions</button>
+        <button id="filter-button" type="button">Filter now</button>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

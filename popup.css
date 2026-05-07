@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light dark;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  background: #101010;
+  color: #f4f4f4;
+}
+
+.popup {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.header p,
+.message,
+.label,
+.toggle small {
+  color: #b8b8b8;
+}
+
+.header p,
+.message {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stats > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #181818;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.stats strong {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggle {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #181818;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #ff0033;
+}
+
+.toggle strong,
+.toggle small {
+  display: block;
+  line-height: 1.35;
+}
+
+.toggle strong {
+  font-size: 13px;
+}
+
+.toggle small {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff0033;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+  background: #ff244f;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+#filter-button {
+  background: #2d2d2d;
+}
+
+#filter-button:hover:not(:disabled) {
+  background: #3a3a3a;
+}
+
+.message {
+  min-height: 34px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #181818;
+}
