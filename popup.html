@@ -5,41 +5,194 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YouTube Feed Customiser</title>
     <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
-    <main class="popup">
+    <main class="popup-container">
       <header class="header">
-        <div>
-          <h1>YouTube Feed Customiser</h1>
-          <p id="page-status">Checking current tab...</p>
+        <div class="header-top">
+          <div class="logo-area">
+            <svg class="youtube-logo" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <h1>Feed Customiser</h1>
+          </div>
+          <p id="page-status" class="page-status">Checking tab status...</p>
+        </div>
+
+        <!-- PROFILE SELECTOR BAR -->
+        <div class="profile-bar">
+          <span class="profile-label">Profile</span>
+          <div class="profile-select-container">
+            <select id="profile-select" aria-label="Select Profile"></select>
+          </div>
+          <div class="profile-type-container">
+            <select id="profile-filter-type" class="profile-filter-type" title="Filter Type">
+              <option value="whitelist">Whitelist</option>
+              <option value="blacklist">Blacklist</option>
+            </select>
+          </div>
+          <button id="add-profile-btn" class="btn-profile-action" title="Create new profile" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+          <button id="delete-profile-btn" class="btn-profile-action text-danger" title="Delete current profile" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+            </svg>
+          </button>
         </div>
       </header>
 
-      <section class="stats" aria-label="Saved subscription status">
-        <div>
-          <span class="label">Saved channels</span>
-          <strong id="channel-count">0</strong>
-        </div>
-        <div>
-          <span class="label">Last sync</span>
-          <strong id="last-sync">Never</strong>
-        </div>
-      </section>
+      <nav class="tabs-nav" role="tablist">
+        <button id="tab-dashboard" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-dashboard" type="button">
+          Dashboard
+        </button>
+        <button id="tab-channels" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-channels" type="button">
+          Channels
+        </button>
+        <button id="tab-advanced" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-advanced" type="button">
+          Advanced
+        </button>
+      </nav>
 
-      <label class="toggle">
-        <input id="filter-toggle" type="checkbox" checked>
-        <span>
-          <strong>Filter home feed</strong>
-          <small>Show subscribed videos only and hide Shorts.</small>
-        </span>
-      </label>
+      <div class="panels-container">
+        <!-- DASHBOARD PANEL -->
+        <section id="panel-dashboard" class="tab-panel active" role="tabpanel" aria-labelledby="tab-dashboard">
+          <section class="stats-grid" aria-label="Saved subscription stats">
+            <div class="stat-card">
+              <span class="stat-label">Saved Channels</span>
+              <strong id="channel-count" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Last Synced</span>
+              <strong id="last-sync" class="stat-value">Never</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Blocked Items</span>
+              <strong id="prevented-count" class="stat-value">0</strong>
+            </div>
+          </section>
 
-      <div class="actions">
-        <button id="sync-button" type="button">Sync subscriptions</button>
-        <button id="filter-button" type="button">Filter now</button>
+          <label class="toggle-card">
+            <input id="filter-toggle" type="checkbox" checked>
+            <span class="toggle-switch"></span>
+            <span class="toggle-text">
+              <strong class="toggle-title">Filter home feed</strong>
+              <small class="toggle-desc">Hides Shorts and non-subscribed channel videos</small>
+            </span>
+          </label>
+
+          <div class="actions-grid">
+            <button id="sync-button" class="btn btn-primary" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0020 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 004 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+              </svg>
+              <span>Sync from YouTube</span>
+            </button>
+            <button id="filter-button" class="btn btn-secondary" type="button">
+              <span>Filter now</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CHANNELS PANEL -->
+        <section id="panel-channels" class="tab-panel" role="tabpanel" aria-labelledby="tab-channels">
+          <!-- Quick action block for active tab channel page -->
+          <div id="quick-action-card" class="quick-action-card hidden">
+            <div class="quick-info">
+              <span class="quick-label">Active Channel Page</span>
+              <span id="quick-channel-name" class="quick-channel-name">@channel</span>
+            </div>
+            <button id="quick-action-btn" class="btn btn-quick-add" type="button">Add to List</button>
+          </div>
+
+          <!-- Add channel form -->
+          <form id="add-channel-form" class="add-channel-form">
+            <div class="form-group">
+              <input id="add-channel-input" type="text" placeholder="Enter channel handle or URL" aria-label="Add channel" required>
+              <button id="add-channel-btn" class="btn-add-submit" type="submit" aria-label="Add">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+              </button>
+            </div>
+            <p id="add-feedback" class="form-feedback hidden"></p>
+          </form>
+
+          <!-- Search bar -->
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input id="search-channels-input" type="text" placeholder="Search saved channels..." aria-label="Search channels">
+            <span id="search-count" class="search-count-label"></span>
+          </div>
+
+          <!-- Scrollable channel list -->
+          <div class="channel-list-container">
+            <ul id="channel-list" class="channel-list"></ul>
+            <div id="no-channels-message" class="no-channels-message hidden">No channels match your search.</div>
+            <div id="empty-list-message" class="empty-list-message hidden">No channels saved. Sync or add some manually!</div>
+          </div>
+
+          <div class="channels-footer">
+            <span id="channels-footer-count">0 channels</span>
+            <button id="clear-all-btn" class="btn-clear-all" type="button">Clear list</button>
+          </div>
+        </section>
+
+        <!-- ADVANCED PANEL -->
+        <section id="panel-advanced" class="tab-panel" role="tabpanel" aria-labelledby="tab-advanced">
+          <!-- Clickbait Title Keywords blocker card -->
+          <div class="developer-card">
+            <div class="dev-header">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+              <span class="dev-title">Title Keyword Blocker</span>
+            </div>
+            <p class="dev-desc">Hide videos containing specific clickbait keywords (comma-separated).</p>
+            <div class="keyword-form">
+              <input id="keyword-blocklist-input" type="text" placeholder="e.g. OMG, GIVEAWAY, SHOCKING" aria-label="Blocked keywords list">
+              <button id="save-keywords-btn" class="btn-save-keywords" type="button">Save</button>
+            </div>
+            <p id="keyword-feedback" class="form-feedback hidden"></p>
+          </div>
+
+          <!-- Bulk data editor -->
+          <div class="json-textarea-group">
+            <div class="dev-header">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+              </svg>
+              <span class="textarea-label">Bulk JSON Import / Export</span>
+            </div>
+            <textarea id="bulk-json-input" placeholder='["/@_johnhammond", "/@vsauce"]' aria-label="JSON Array Data" spellcheck="false"></textarea>
+            <p id="bulk-feedback" class="form-feedback hidden"></p>
+          </div>
+
+          <div class="actions-grid advanced-actions">
+            <button id="bulk-import-btn" class="btn btn-primary" type="button">Import JSON</button>
+            <button id="bulk-export-btn" class="btn btn-secondary" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+              <span>Copy JSON</span>
+            </button>
+            <button id="reset-stats-btn" class="btn btn-danger-action" title="Clear all distractions statistics counters" type="button">
+              Reset Stats
+            </button>
+          </div>
+        </section>
       </div>
 
-      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <footer class="footer-msg">
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </footer>
     </main>
 
     <script src="popup.js"></script>
